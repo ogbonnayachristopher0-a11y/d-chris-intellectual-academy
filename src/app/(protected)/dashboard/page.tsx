@@ -1,4 +1,4 @@
-export default function DashboardPage() {
+export default function TutorialsPage() {
   return (
     <main className="min-h-screen bg-gray-50 px-5 py-8 md:px-10">
       <div className="mx-auto max-w-7xl">
@@ -9,91 +9,112 @@ export default function DashboardPage() {
           </p>
 
           <h1 className="mt-3 text-3xl font-bold md:text-5xl">
-            Welcome to your learning hub
+            JAMB Tutorials
           </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-7 text-gray-300">
-            Access JAMB tutorials, past questions, study materials, CBT
-            practice and important school updates all in one place.
+            Prepare for JAMB with structured tutorials, subject-based lessons,
+            practice questions and useful learning resources.
           </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href="/tutorials"
-              className="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-gray-200"
-            >
-              Explore Tutorials
-            </a>
-
-            <a
-              href="/past-questions"
-              className="rounded-lg border border-gray-600 px-5 py-3 text-sm font-semibold text-white hover:bg-gray-800"
-            >
-              View Past Questions
-            </a>
-          </div>
         </section>
 
         <section className="mt-10">
           <h2 className="text-2xl font-bold text-black">
-            What you can do here
+            Choose a Subject
           </h2>
 
           <p className="mt-2 text-gray-600">
-            Everything you need to prepare, practise and stay informed.
+            Select a subject to begin your preparation.
           </p>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-            <FeatureCard
-              title="JAMB Tutorials"
-              description="Access structured tutorials and learning resources designed to help you prepare for JAMB."
-              href="/tutorials"
+            <SubjectCard
+              title="English Language"
+              description="JAMB Use of English lessons, comprehension, grammar and practice."
             />
 
-            <FeatureCard
-              title="Past Questions"
-              description="Practise with JAMB, Post-UTME and other examination past questions."
-              href="/past-questions"
+            <SubjectCard
+              title="Mathematics"
+              description="Learn important JAMB Mathematics topics and practise questions."
             />
 
-            <FeatureCard
-              title="Study Materials"
-              description="Find useful notes, PDFs, syllabuses and revision materials."
-              href="/materials"
+            <SubjectCard
+              title="Physics"
+              description="Study important Physics concepts and prepare with practice questions."
             />
 
-            <FeatureCard
-              title="CBT Practice"
-              description="Test yourself with practice questions and improve your examination speed."
-              href="/practice"
-            />
-
-            <FeatureCard
-              title="School Updates"
-              description="Stay informed about admission, screening, Post-UTME and other school announcements."
-              href="/school-updates"
-            />
-
-            <FeatureCard
-              title="Notifications"
-              description="Receive important updates and announcements from D-CHRIS Intellectual Academy."
-              href="/notifications"
+            <SubjectCard
+              title="Chemistry"
+              description="Review Chemistry topics and strengthen your examination preparation."
             />
 
           </div>
         </section>
 
+        <section className="mt-10 grid gap-5 md:grid-cols-2">
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+            <h2 className="text-xl font-bold text-black">
+              Tutorial Classes
+            </h2>
+
+            <p className="mt-3 text-sm leading-6 text-gray-600">
+              Join our intensive JAMB tutorial sessions and learn from
+              carefully selected topics and examination materials.
+            </p>
+
+            <button
+              type="button"
+              className="mt-6 rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-gray-800"
+            >
+              View Tutorial Classes
+            </button>
+          </div>
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+            <h2 className="text-xl font-bold text-black">
+              Need Study Materials?
+            </h2>
+
+            <p className="mt-3 text-sm leading-6 text-gray-600">
+              Get access to useful PDFs, syllabuses, revision materials and
+              other resources to support your JAMB preparation.
+            </p>
+
+            <a
+              href="/materials"
+              className="mt-6 inline-block rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-gray-800"
+            >
+              View Study Materials
+            </a>
+          </div>
+
+        </section>
+
         <section className="mt-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
           <h2 className="text-xl font-bold text-black">
-            Stay updated
+            JAMB Preparation
           </h2>
 
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-600">
-            New tutorial announcements, school updates and important
-            notifications will appear here. Check your notifications
-            regularly so you don&apos;t miss important information.
-          </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+
+            <InfoCard
+              title="Learn"
+              text="Study important topics and understand the concepts behind JAMB questions."
+            />
+
+            <InfoCard
+              title="Practise"
+              text="Test yourself with past questions and CBT practice."
+            />
+
+            <InfoCard
+              title="Improve"
+              text="Track your performance and focus on areas where you need more practice."
+            />
+
+          </div>
         </section>
 
       </div>
@@ -101,21 +122,16 @@ export default function DashboardPage() {
   );
 }
 
-function FeatureCard({
+function SubjectCard({
   title,
   description,
-  href,
 }: {
   title: string;
   description: string;
-  href: string;
 }) {
   return (
-    <a
-      href={href}
-      className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-1 hover:shadow-md"
-    >
-      <h3 className="text-xl font-bold text-black group-hover:underline">
+    <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-1 hover:shadow-md">
+      <h3 className="text-xl font-bold text-black">
         {title}
       </h3>
 
@@ -123,9 +139,32 @@ function FeatureCard({
         {description}
       </p>
 
-      <p className="mt-5 text-sm font-semibold text-black">
-        Open →
+      <button
+        type="button"
+        className="mt-5 text-sm font-semibold text-black hover:underline"
+      >
+        Start Learning →
+      </button>
+    </div>
+  );
+}
+
+function InfoCard({
+  title,
+  text,
+}: {
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="rounded-xl border border-gray-200 p-5">
+      <h3 className="font-bold text-black">
+        {title}
+      </h3>
+
+      <p className="mt-2 text-sm leading-6 text-gray-600">
+        {text}
       </p>
-    </a>
+    </div>
   );
 }
