@@ -10,7 +10,7 @@ export default function DashboardLayout({
     <div className="min-h-screen bg-gray-50">
       <Header />
 
-      <div className="flex">
+      <div className="flex flex-col md:flex-row">
         <Sidebar />
 
         <main className="min-w-0 flex-1">
