@@ -12,6 +12,7 @@ export default function Sidebar() {
           INTELLECTUAL ACADEMY
         </p>
 
+        {/* LEARNING */}
         <div className="mt-10">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-black">
             Learning
@@ -55,6 +56,7 @@ export default function Sidebar() {
           </nav>
         </div>
 
+        {/* INFORMATION */}
         <div className="mt-10">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-black">
             Information
@@ -77,6 +79,7 @@ export default function Sidebar() {
           </nav>
         </div>
 
+        {/* ACCOUNT */}
         <div className="mt-10">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-black">
             Account
@@ -95,6 +98,47 @@ export default function Sidebar() {
               className="block rounded-lg px-4 py-3 font-medium text-black hover:bg-gray-100"
             >
               Profile
+            </Link>
+          </nav>
+        </div>
+
+        {/* SUPPORT & COMMUNITY */}
+        <div className="mt-10">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-black">
+            Support & Community
+          </p>
+
+          <nav className="space-y-1">
+            <Link
+              href="/contact-admin"
+              className="block rounded-lg px-4 py-3 font-medium text-black hover:bg-gray-100"
+            >
+              Contact Admin
+            </Link>
+
+            <a
+              href="YOUR_WHATSAPP_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg px-4 py-3 font-medium text-black hover:bg-gray-100"
+            >
+              WhatsApp Community
+            </a>
+
+            <a
+              href="YOUR_TELEGRAM_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg px-4 py-3 font-medium text-black hover:bg-gray-100"
+            >
+              Telegram Community
+            </a>
+
+            <Link
+              href="/help"
+              className="block rounded-lg px-4 py-3 font-medium text-black hover:bg-gray-100"
+            >
+              Help & FAQ
             </Link>
           </nav>
         </div>
