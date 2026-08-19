@@ -1,4 +1,5 @@
 import Header from "@/components/MainHeader";
+import Sidebar from "@/components/Sidebar";
 
 export default function DashboardLayout({
   children,
@@ -6,9 +7,16 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-t from-slate-100 to-white dark:to-slate-950 dark:from-black">
+    <div className="min-h-screen bg-slate-50">
       <Header />
-      {children}
+
+      <div className="flex">
+        <Sidebar />
+
+        <main className="min-w-0 flex-1">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
