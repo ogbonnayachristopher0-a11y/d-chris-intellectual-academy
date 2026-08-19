@@ -92,7 +92,7 @@ export default function DashboardPage() {
           <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-600">
             New tutorial announcements, school updates and important
             notifications will appear here. Check your notifications
-            regularly so you don't miss important information.
+            regularly so you don&apos;t miss important information.
           </p>
         </section>
 
