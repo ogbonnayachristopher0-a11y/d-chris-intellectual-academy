@@ -1,67 +1,86 @@
 export default function DashboardPage() {
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-10">
-      <div className="mx-auto max-w-6xl">
-        {/* Welcome */}
-        <section className="rounded-2xl bg-black p-8 text-white shadow-lg">
-          <p className="text-sm text-slate-300">D-CHRIS INTELLECTUAL ACADEMY</p>
+    <main className="px-5 py-8 md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <section className="rounded-2xl bg-black px-6 py-10 text-white md:px-10">
+          <p className="text-sm font-medium text-gray-300">
+            D-CHRIS INTELLECTUAL ACADEMY
+          </p>
 
-          <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-            Welcome to your dashboard 👋
+          <h1 className="mt-3 text-3xl font-bold md:text-4xl">
+            Welcome to your dashboard
           </h1>
 
-          <p className="mt-3 max-w-2xl text-slate-300">
-            Learn, practice, track your progress and build the knowledge you
-            need to succeed.
+          <p className="mt-4 max-w-2xl text-gray-300">
+            Access tutorials, past questions, study materials, practice tests
+            and important school updates all in one place.
           </p>
         </section>
 
-        {/* Dashboard cards */}
         <section className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <p className="text-3xl">📚</p>
-            <h2 className="mt-4 font-semibold">My Courses</h2>
-            <p className="mt-2 text-sm text-slate-500">
-              View and continue your courses.
-            </p>
-          </div>
+          <DashboardCard
+            title="JAMB Tutorials"
+            description="Join tutorials and prepare for your examinations."
+          />
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <p className="text-3xl">📖</p>
-            <h2 className="mt-4 font-semibold">Study Materials</h2>
-            <p className="mt-2 text-sm text-slate-500">
-              Access notes, PDFs and learning resources.
-            </p>
-          </div>
+          <DashboardCard
+            title="Past Questions"
+            description="Access JAMB, Post-UTME and other past questions."
+          />
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <p className="text-3xl">📝</p>
-            <h2 className="mt-4 font-semibold">Tests & Assignments</h2>
-            <p className="mt-2 text-sm text-slate-500">
-              Complete tests and assignments.
-            </p>
-          </div>
+          <DashboardCard
+            title="Study Materials"
+            description="Find useful PDFs, notes and learning resources."
+          />
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <p className="text-3xl">📊</p>
-            <h2 className="mt-4 font-semibold">My Progress</h2>
-            <p className="mt-2 text-sm text-slate-500">
-              Track your learning progress and results.
-            </p>
-          </div>
+          <DashboardCard
+            title="CBT Practice"
+            description="Practice questions and test your knowledge."
+          />
         </section>
 
-        {/* Getting started */}
-        <section className="mt-8 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-          <h2 className="text-xl font-bold text-slate-900">
-            Getting Started
-          </h2>
+        <section className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+            <h2 className="text-xl font-bold text-black">
+              Latest School Updates
+            </h2>
 
-          <p className="mt-2 text-slate-500">
-            Choose a learning option above to begin your journey.
-          </p>
+            <p className="mt-3 text-sm text-gray-600">
+              Important admission, Post-UTME, examination and school
+              announcements will appear here.
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+            <h2 className="text-xl font-bold text-black">
+              Your Activity
+            </h2>
+
+            <p className="mt-3 text-sm text-gray-600">
+              Your tutorials, purchases, practice tests and learning progress
+              will appear here.
+            </p>
+          </div>
         </section>
       </div>
     </main>
+  );
+}
+
+function DashboardCard({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition hover:shadow-md">
+      <h2 className="text-lg font-bold text-black">{title}</h2>
+
+      <p className="mt-3 text-sm leading-6 text-gray-600">
+        {description}
+      </p>
+    </div>
   );
 }
